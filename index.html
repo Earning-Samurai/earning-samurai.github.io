@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earning Samurai — 글로벌 실적발표 캘린더</title>
+<meta name="description" content="미국·일본·홍콩 상장사 실적발표 주간 캘린더">
+<meta property="og:title" content="Earning Samurai — 글로벌 실적발표 캘린더">
+<meta property="og:description" content="미국·일본·홍콩 상장사 실적발표 주간 캘린더">
+<meta property="og:image" content="https://earning-samurai.github.io/logo.jpg">
+<meta name="theme-color" content="#0f1419">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1419; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+</style>
+</head>
+<body>
+<!-- 간판 주소. 실제 사이트(cbturbomax/Earning-Samurai-Calendar, GitHub Pages)를 화면 가득 띄운다.
+     본 저장소·빌드·실시간 서버(Railway)는 건드리지 않는다. 주소 뒤에 붙은 ?… #… 는 그대로 넘긴다. -->
+<iframe id="site" title="Earning Samurai" allow="clipboard-write; fullscreen"></iframe>
+<script>
+  var SITE = 'https://cbturbomax.github.io/Earning-Samurai-Calendar/';
+  document.getElementById('site').src = SITE + location.search + location.hash;
+</script>
+</body>
+</html>
