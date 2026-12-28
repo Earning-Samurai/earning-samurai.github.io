@@ -23,7 +23,15 @@
 <iframe id="site" title="Earning Samurai" allow="clipboard-write; fullscreen"></iframe>
 <script>
   var SITE = 'https://cbturbomax.github.io/Earning-Samurai-Calendar/';
-  document.getElementById('site').src = SITE + location.search + location.hash;
+  // 전용 링크(#k=…)의 열쇠를 이 주소에도 기억했다가 안쪽 사이트에 넘긴다 — 쇼군에서 그냥 들어와도 콘퍼런스가 보이게.
+  function go() {
+    var key = '', m = /^#k=([\w-]{20,})$/.exec(location.hash), hash = location.hash;
+    try { if (m) localStorage.setItem('esConf', m[1]); key = m ? m[1] : localStorage.getItem('esConf') || ''; } catch (e) { key = m ? m[1] : ''; }
+    if (m) { history.replaceState(null, '', location.pathname + location.search); hash = ''; }
+    document.getElementById('site').src = SITE + location.search + (hash || (key ? '#k=' + key : ''));
+  }
+  go();
+  addEventListener('hashchange', function () { if (/^#k=/.test(location.hash)) go(); });
 </script>
 </body>
 </html>
